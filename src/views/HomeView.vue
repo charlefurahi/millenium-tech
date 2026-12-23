@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Marquee from '@/components/ui/Marquee.vue'
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import Icon from '@/components/ui/Icon.vue'
 import SectionHeader from '@/components/ui/SectionHeader.vue'
@@ -129,11 +130,11 @@ onBeforeUnmount(() => {
           title="Services organised around what your business needs."
           lead="Six core services under one roof — choose a starting point, or tell us the problem and we’ll suggest the right one."
         />
-        <div class="grid grid--3">
-          <div v-for="(s, i) in coreServices" :key="s.slug" v-reveal="(i % 3) * 70" class="grid__item">
+        <Marquee>
+          <div v-for="(s, i) in coreServices" :key="s.slug" class="grid__item">
             <ServiceCard :service="s" />
           </div>
-        </div>
+        </Marquee>
 
         <router-link v-reveal :to="systems.path" class="systems">
           <div class="systems__copy">
@@ -245,9 +246,9 @@ onBeforeUnmount(() => {
           <SectionHeader eyebrow="Portfolio" title="Real work, with the story behind it." lead="Each project shows the challenge, what we built and what was delivered." />
           <router-link class="btn btn--secondary" to="/portfolio">View all work</router-link>
         </div>
-        <div class="grid grid--3">
-          <div v-for="(p, i) in projects" :key="p.slug" v-reveal="i * 70"><ProjectCard :project="p" /></div>
-        </div>
+        <Marquee>
+          <div v-for="(p, i) in projects" :key="p.slug"><ProjectCard :project="p" /></div>
+        </Marquee>
       </div>
     </section>
 
@@ -255,7 +256,7 @@ onBeforeUnmount(() => {
     <section v-if="testimonials.length" class="section section--alt">
       <div class="container">
         <SectionHeader center eyebrow="Client feedback" title="What our clients say." />
-        <div class="grid grid--3">
+        <Marquee>
           <figure v-for="t in testimonials" :key="t.name" class="card quote">
             <blockquote>“{{ t.quote }}”</blockquote>
             <figcaption>
@@ -263,7 +264,7 @@ onBeforeUnmount(() => {
               <span v-if="t.business">{{ t.business }}</span>
             </figcaption>
           </figure>
-        </div>
+        </Marquee>
       </div>
     </section>
 

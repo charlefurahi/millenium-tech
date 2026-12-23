@@ -12,16 +12,13 @@ export type Theme = 'light' | 'dark'
 
 const STORAGE_KEY = 'mt-theme'
 
-function systemPrefersDark() {
-  return typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches
-}
-
 function initial(): Theme {
-  if (typeof document !== 'undefined') {
-    const attr = document.documentElement.getAttribute('data-theme')
-    if (attr === 'light' || attr === 'dark') return attr
+  // Light by default; dark only if the visitor chose it before.
+  try {
+    return localStorage.getItem(STORAGE_KEY) === 'dark' ? 'dark' : 'light'
+  } catch {
+    return 'light'
   }
-  return systemPrefersDark() ? 'dark' : 'light'
 }
 
 const theme = ref<Theme>(initial())
@@ -30,15 +27,6 @@ watchEffect(() => {
   if (typeof document === 'undefined') return
   document.documentElement.setAttribute('data-theme', theme.value)
 })
-
-/** Follow the system theme until the person picks one explicitly. */
-if (typeof window !== 'undefined' && !localStorage.getItem(STORAGE_KEY)) {
-  window
-    .matchMedia('(prefers-color-scheme: dark)')
-    .addEventListener?.('change', (e) => {
-      if (!localStorage.getItem(STORAGE_KEY)) theme.value = e.matches ? 'dark' : 'light'
-    })
-}
 
 export function useTheme() {
   function setTheme(next: Theme) {

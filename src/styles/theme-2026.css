@@ -1,0 +1,83 @@
+/* Theme 2026: visual layer only, loaded last. Delete the import to revert. */
+:root {
+  --navy-950: #0F2140; --navy-900: #142B50; --navy-800: #142B50; --navy-700: #1b3a5c;
+  --blue-700: #245F70; --blue-600: #2E7A8F; --blue-500: #2E7A8F; --blue-100: #d9ecf0; --blue-50: #eef7f9;
+  --aqua-400: #6fc0d3; --aqua-300: #a5dae6; --aqua-100: #d9ecf0;
+  --ink: #0F2140; --ink-2: #334155; --muted: #52627a;
+  --gold: #D6A63C;
+  --font-display: 'Lato', system-ui, sans-serif;
+  --font-body: 'Roboto', system-ui, sans-serif;
+  --line: #e2e8f0; --line-strong: #cbd5e1; --mist: #F3F5F7; --paper: #FFFFFF; --page-bg: #FFFFFF;
+  --text-brand: #2E7A8F; --focus: #2E7A8F; --dot-color: transparent; --grad-brand: #142B50;
+
+  /* Calmer type scale */
+  --text-md: 0.9375rem; --text-lg: 1.0625rem; --text-xl: 1.125rem;
+  --h1: clamp(1.875rem, 3.4vw, 2.625rem);
+  --h2: clamp(1.5rem, 2.4vw, 2rem);
+  --h3: clamp(1.125rem, 1.5vw, 1.25rem);
+  --h4: 1.0625rem;
+
+  --radius-s: 6px; --radius-m: 10px; --radius-l: 14px; --radius-xl: 18px;
+  --shadow-s: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-m: 0 10px 28px -18px rgba(15, 23, 42, 0.25);
+  --section-y: clamp(3rem, 6vw, 5rem);
+}
+[data-theme='dark'] {
+  --ink: #F3F5F7; --ink-2: #cbd5e1; --muted: #94a3b8;
+  --line: #1e3350; --line-strong: #2d4767; --mist: #142B50; --paper: #0F2140; --page-bg: #0F2140;
+  --card: #132b45; --text-brand: #6fc0d3; --dot-color: transparent; --grad-brand: #142B50;
+}
+
+body, body.hex-bg { background-image: none; background-color: var(--paper); }
+body main h1 { font-size: var(--h1) !important; }
+body main h2 { font-size: var(--h2) !important; }
+
+body .btn { border-radius: 8px; font-size: 0.9375rem; }
+body .btn--accent { background: #2E7A8F; border-color: #2E7A8F; color: #fff; }
+body .btn--accent:hover { background: #245F70; border-color: #245F70; }
+body .card { background: var(--card); border-color: var(--line); }
+body .card:hover { border-color: #2E7A8F; }
+.site-footer.site-footer, body footer.site-footer { background: #0F2140; }
+
+/* Light header */
+html:not([data-theme='dark']) .site-header.site-header,
+html:not([data-theme='dark']) .site-header.site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.96); color: #0F2140;
+  border-bottom: 1px solid #e2e8f0; box-shadow: none;
+}
+html:not([data-theme='dark']) .site-header :is(.brand__name, .brand__name b, .nav__link, .menu-btn, .nav__theme, .nav__theme button, .nav__auth) { color: #142B50; }
+html:not([data-theme='dark']) .site-header .brand__tag { color: #52627a; }
+html:not([data-theme='dark']) .site-header .nav__link:is(:hover, .is-active) { color: #2E7A8F; }
+html:not([data-theme='dark']) .site-header .nav__auth { border-color: #cbd5e1; }
+.site-header .nav__consultation { color: #fff; }
+
+/* Light hero with the slideshow framed on the right */
+body .hero.brand-surface { background: #F3F5F7; color: var(--ink); min-height: 560px; }
+body .hero.brand-surface::before, body .hero .hero__overlay { display: none; }
+body .hero .hero__bg { inset: 2.5rem clamp(1.25rem, 4vw, 3rem) 2.5rem 54%; border-radius: 18px; overflow: hidden; }
+body .hero .eyebrow { color: #2E7A8F; }
+body .hero .eyebrow::before { background: #2E7A8F; }
+body .hero .lead, body .hero .hero__trust { color: #52627a; }
+body .hero h1 .hero__accent { background: none; color: #2E7A8F; -webkit-text-fill-color: currentColor; }
+body .hero .hero__trust svg { color: #2E7A8F; }
+body .hero .btn--outline { color: var(--ink); border-color: var(--line-strong); background: var(--paper); }
+body .hero .hero__copy > :not(.btn-row, .hero__trust) { max-width: 30rem; }
+body .hero .hero__copy { max-width: var(--container); }
+body .hero .btn-row, body .hero .hero__trust { max-width: 44%; }
+[data-theme='dark'] body .hero.brand-surface { background: #142B50; }
+[data-theme='dark'] body .hero :is(.lead, .hero__trust) { color: #cbd5e1; }
+
+@media (max-width: 899px) {
+  body .hero.brand-surface { flex-direction: column; align-items: stretch; min-height: 0; }
+  body .hero .hero__copy { order: 0; }
+  body .hero .hero__bg { position: relative; inset: auto; order: 1; height: 240px; margin: 1.75rem var(--gutter) 0; }
+  body .hero .btn-row, body .hero .hero__trust { max-width: 100%; }
+  body .hero .hero__progress { display: none; }
+}
+
+/* Gold marks the main call to action, as on the TNC site */
+body .btn.btn--accent, body .btn.btn--accent:hover, .site-header .nav__consultation {
+  background: #D6A63C; border-color: #D6A63C; color: #142B50;
+}
+body .btn.btn--accent:hover { filter: brightness(1.06); }
+h1, h2, h3, h4 { letter-spacing: -0.01em; }
